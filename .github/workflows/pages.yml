@@ -1,8 +1,8 @@
 name: pages
 
+# The live preview is the gh-pages branch. This workflow is manual so a push
+# to main does not switch GitHub Pages from that branch to Actions.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
