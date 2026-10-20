@@ -1,0 +1,16 @@
+[Unit]
+Description=Northline crawler worker
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/northline
+EnvironmentFile=/etc/northline.env
+Environment=NODE_ENV=production
+Environment=NORTHLINE_SERVICE=worker
+ExecStart=/usr/bin/node dist/src/worker/main.js
+Restart=on-failure
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

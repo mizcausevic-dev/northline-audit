@@ -1,0 +1,22 @@
+# PostgreSQL only.
+# This file does not start the web application or the crawler worker.
+# Run those as separate processes: npm run dev:web and npm run dev:worker.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: northline
+      POSTGRES_PASSWORD: northline
+      POSTGRES_DB: northline
+    ports:
+      - "5432:5432"
+    volumes:
+      - northline-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U northline -d northline"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  northline-pg:

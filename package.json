@@ -1,0 +1,38 @@
+{
+  "name": "northline-audit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-backed SEO crawl audits for consultants managing multiple websites.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev:web": "tsx src/web/cli.ts",
+    "dev:worker": "tsx src/worker/main.ts",
+    "dev:fixture": "tsx fixtures/site/cli.ts",
+    "start:web": "tsx src/web/cli.ts",
+    "start:worker": "tsx src/worker/main.ts",
+    "build": "tsc && node scripts/copy-assets.js",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:seed": "tsx src/db/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "NODE_ENV=test ALLOW_LOOPBACK_CRAWLS=1 DATABASE_URL=postgres://northline:northline@127.0.0.1:5432/northline_test SESSION_SECRET=test-session-secret-with-enough-length tsx --test --test-concurrency=1 tests/*.test.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.3",
+    "@fastify/formbody": "^9.0.1",
+    "cheerio": "^1.2.0",
+    "fastify": "^5.12.7",
+    "pg": "^8.23.1",
+    "pg-boss": "^12.38.0",
+    "pino": "^10.4.0",
+    "undici": "^8.12.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/pg": "^8.23.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

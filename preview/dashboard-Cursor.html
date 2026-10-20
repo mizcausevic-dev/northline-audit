@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="cosmic-dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northline preview</title>
+<style>
+:root,[data-theme="cosmic-dark"]{--bg:#0b0c10;--elev:#1f2833;--text:#c5c6c7;--muted:#8d99a6;--accent:#66fcf1;--accent2:#45a29e;--line:rgba(102,252,241,.3);--warn:#f0c674;--font:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--mono:ui-monospace,monospace;--radius:16px;--shadow:0 16px 40px rgba(0,0,0,.35)}
+[data-theme="cosmic-light"]{--bg:#f3f7f7;--elev:#fff;--text:#142026;--muted:#52656c;--accent:#0b7c78;--accent2:#145e5b;--line:rgba(20,32,38,.16);--warn:#8a5a00;--radius:16px;--shadow:0 10px 30px rgba(20,32,38,.08)}
+[data-theme="bento-dark"]{--bg:#12110f;--elev:#1d1b17;--text:#f4efe6;--muted:#b3a898;--accent:#d7ff4a;--accent2:#f0a05a;--line:rgba(244,239,230,.16);--warn:#f0a05a;--radius:22px;--shadow:0 10px 0 #000}
+[data-theme="bento-light"]{--bg:#efe7da;--elev:#fffaf3;--text:#241c14;--muted:#6d5d4b;--accent:#3d5a1f;--accent2:#b4532a;--line:rgba(36,28,20,.14);--warn:#9a5b10;--radius:22px}
+[data-theme="swiss-dark"]{--bg:#0e0e0e;--elev:#171717;--text:#f5f5f5;--muted:#a3a3a3;--accent:#ff2a2a;--accent2:#f5f5f5;--line:rgba(245,245,245,.25);--warn:#ffb020;--radius:0;--shadow:none;--font:Arial,Helvetica,sans-serif}
+[data-theme="swiss-light"]{--bg:#f7f7f5;--elev:#fff;--text:#111;--muted:#555;--accent:#e10600;--accent2:#111;--line:#111;--warn:#8a5a00;--radius:0;--shadow:none;--font:Arial,Helvetica,sans-serif}
+[data-theme="aqua-dark"]{--bg:#04242b;--elev:#0b3a44;--text:#e7fbff;--muted:#9ed4de;--accent:#7dfff2;--accent2:#3ec6ff;--line:rgba(125,255,242,.3);--warn:#ffe08a;--radius:24px}
+[data-theme="aqua-light"]{--bg:#d7f6fb;--elev:#fff;--text:#08323a;--muted:#3d6b74;--accent:#007e8a;--accent2:#0a6ebd;--line:rgba(8,50,58,.16);--warn:#8a5a00;--radius:24px}
+[data-theme="brutalist-dark"]{--bg:#141414;--elev:#ffef3a;--text:#141414;--muted:#333;--accent:#ff3ea5;--accent2:#141414;--line:#141414;--warn:#141414;--radius:0;--shadow:6px 6px 0 #ff3ea5;--font:"Arial Narrow",Arial,sans-serif}
+[data-theme="brutalist-light"]{--bg:#fff4ea;--elev:#fff;--text:#161616;--muted:#444;--accent:#ff3ea5;--accent2:#161616;--line:#161616;--warn:#8a4b00;--radius:0;--shadow:6px 6px 0 #161616;--font:"Arial Narrow",Arial,sans-serif}
+[data-theme="steel-dark"]{--bg:#15191c;--elev:#23292e;--text:#d5dde3;--muted:#8e9aa3;--accent:#e2a43a;--accent2:#8aa0ad;--line:rgba(226,164,58,.4);--warn:#e2a43a;--radius:4px}
+[data-theme="steel-light"]{--bg:#e6ebef;--elev:#f7f9fa;--text:#1c242b;--muted:#5c6b76;--accent:#8a5a10;--accent2:#31424e;--line:rgba(28,36,43,.18);--warn:#8a5a10;--radius:4px}
+[data-theme="parchment-dark"]{--bg:#2a2118;--elev:#3a2e22;--text:#f3e6d0;--muted:#cbb89a;--accent:#e0b15a;--accent2:#d7c4a3;--line:rgba(243,230,208,.2);--warn:#e0b15a;--radius:2px;--font:Georgia,serif}
+[data-theme="parchment-light"]{--bg:#f3ead7;--elev:#fff8ec;--text:#2c241b;--muted:#6f6253;--accent:#7a3b1e;--accent2:#2c241b;--line:rgba(44,36,27,.2);--warn:#8a5a10;--radius:2px;--font:Georgia,serif}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font,ui-sans-serif,system-ui,sans-serif);line-height:1.5}
+header,main{max-width:1080px;margin:0 auto;padding:24px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap}
+h1{font-size:2.4rem;line-height:1;margin:0 0 8px}
+.eyebrow{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-size:.75rem}
+.banner{border:1px solid var(--warn);padding:12px 14px;border-radius:var(--radius);background:var(--elev);box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--elev);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+ol.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:0;list-style:none}
+ol.steps li{background:var(--elev);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+ol.steps strong{display:block;font-family:var(--mono);color:var(--accent)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch}
+.flow span{background:var(--elev);border:1px solid var(--line);border-radius:var(--radius);padding:14px;text-align:center}
+table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+code{font-family:var(--mono);font-size:.85em}
+select{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px}
+a{color:var(--accent2)}
+@media(max-width:800px){.flow{grid-template-columns:1fr} .arrow{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <p class="eyebrow">Static preview. Not a running crawler.</p>
+    <h1>Northline</h1>
+    <p>Evidence-backed crawl audits for consultants who manage more than one site.</p>
+  </div>
+  <label>Theme
+    <select id="theme">
+      <option value="bento-dark">Bento Grid dark</option>
+      <option value="bento-light">Bento Grid light</option>
+      <option value="cosmic-dark" selected>Cosmic Cyber dark</option>
+      <option value="cosmic-light">Cosmic Cyber light</option>
+      <option value="swiss-dark">Swiss Architect dark</option>
+      <option value="swiss-light">Swiss Architect light</option>
+      <option value="aqua-dark">Aqua Web 2.0 dark</option>
+      <option value="aqua-light">Aqua Web 2.0 light</option>
+      <option value="brutalist-dark">Pop Brutalist dark</option>
+      <option value="brutalist-light">Pop Brutalist light</option>
+      <option value="steel-dark">Steel Tactical dark</option>
+      <option value="steel-light">Steel Tactical light</option>
+      <option value="parchment-dark">Parchment dark</option>
+      <option value="parchment-light">Parchment light</option>
+    </select>
+  </label>
+</header>
+<main>
+  <p class="banner">GitHub Pages hosts this file only. It does not start PostgreSQL, the web process, or the crawler worker. Publishing this page does not crawl any website. The issue list below is the fixture contract asserted by <code>npm test</code>, not a client audit and not a search-engine report.</p>
+
+  <h2>What the product is</h2>
+  <div class="grid">
+    <article class="card"><h3>1. Product</h3><p>A workspace that stores authorized crawls, page evidence, and rule hits for many sites.</p></article>
+    <article class="card"><h3>2. Who</h3><p>Consultants and the viewers they invite. Viewers can read a report. Members can export CSV.</p></article>
+    <article class="card"><h3>3. Why it wins</h3><p>Each issue carries the rule, URLs, evidence, severity rationale, and a limitation. Partial runs stay labeled incomplete.</p></article>
+    <article class="card"><h3>4. Structure</h3><p>Web process enqueues. Worker crawls. PostgreSQL holds both the records and the pg-boss jobs.</p></article>
+    <article class="card"><h3>5. Discovery</h3><p>The app sends noindex. This preview is the public explanation. It is not the product host.</p></article>
+    <article class="card"><h3>6. Engagement</h3><p>Confirm authorization, queue a crawl, open a page, read the evidence.</p></article>
+    <article class="card"><h3>7. Conversion</h3><p>Export CSV or print the report. Those clicks are activity rows, not ad pixels.</p></article>
+    <article class="card"><h3>8. Money</h3><p>The consultancy bills for the audit. This build does not invent traffic or take payment.</p></article>
+    <article class="card"><h3>9. Launch</h3><p>Database, web service, and worker service. A web-only deploy leaves every crawl queued.</p></article>
+    <article class="card"><h3>10. After launch</h3><p>Connect Search Console only through the server adapter, and only when a real authorization exists.</p></article>
+  </div>
+
+  <h2>Processes</h2>
+  <div class="flow">
+    <span><strong>Web</strong><br>Sessions, projects, enqueue</span>
+    <span class="arrow">→</span>
+    <span><strong>PostgreSQL</strong><br>Rows and pg-boss jobs</span>
+    <span class="arrow">→</span>
+    <span><strong>Worker</strong><br>Fetch, parse, issues, schedules</span>
+  </div>
+  <p>Stopping the web process does not stop a crawl that the worker already claimed. Stopping the worker does not take the website down. It stops fetches.</p>
+
+  <h2>Workflow</h2>
+  <ol class="steps">
+    <li><strong>01</strong>Create a project</li>
+    <li><strong>02</strong>Confirm authorization</li>
+    <li><strong>03</strong>Verify the domain for schedules and higher limits</li>
+    <li><strong>04</strong>Queue a crawl</li>
+    <li><strong>05</strong>Read evidence</li>
+    <li><strong>06</strong>Set remediation</li>
+    <li><strong>07</strong>Compare two finished runs</li>
+    <li><strong>08</strong>Export or print</li>
+  </ol>
+
+  <h2>Fixture issues the tests assert</h2>
+  <p>The local fixture in <code>fixtures/site</code> links to a 404, a two-hop redirect, a redirect loop, duplicate titles, a missing title, a missing meta description, a canonical that 404s, two canonical/noindex conflicts, and one image without an alt attribute. An empty alt attribute is present and is not an error. An out-of-scope host and a robots-disallowed path receive no crawl requests. There is no orphan issue until a URL inventory is uploaded.</p>
+  <table>
+    <thead><tr><th>Rule</th><th>Count on the issue fixture</th><th>What it does not mean</th></tr></thead>
+    <tbody>
+      <tr><td>broken_internal_link</td><td>1</td><td>A URL that was not fetched is not called broken.</td></tr>
+      <tr><td>redirect_chain</td><td>1</td><td>A single redirect is not a chain.</td></tr>
+      <tr><td>redirect_loop</td><td>1</td><td>The chain stopped when a URL repeated.</td></tr>
+      <tr><td>duplicate_title</td><td>1</td><td>Only parsed HTML in this crawl.</td></tr>
+      <tr><td>missing_title</td><td>1</td><td>Unparsed responses are not missing titles.</td></tr>
+      <tr><td>missing_meta_description</td><td>1</td><td>Open Graph text is not a substitute.</td></tr>
+      <tr><td>canonical_target_failed</td><td>1</td><td>The source URL stays its own record.</td></tr>
+      <tr><td>canonical_index_conflict</td><td>2</td><td>No observed noindex is not indexability.</td></tr>
+      <tr><td>image_missing_alt</td><td>1</td><td><code>alt=""</code> is valid and not flagged.</td></tr>
+    </tbody>
+  </table>
+  <p>The printable report can show a heuristic issue load. That number is 100 minus capped deductions. It is not a ranking, visibility, or index coverage score.</p>
+
+  <h2>Same shape, other vertical</h2>
+  <p>Keep the organization boundary, the worker split, and the outbound address checks. Replace the issue catalog for an accessibility inventory or a documentation-link audit. Do not reuse the SEO rule ids for a different meaning.</p>
+</main>
+<script>
+const root = document.documentElement;
+const select = document.querySelector("#theme");
+const key = "northline-theme";
+const saved = localStorage.getItem(key);
+if (saved && [...select.options].some((option) => option.value === saved)) {
+  root.dataset.theme = saved;
+  select.value = saved;
+}
+select.addEventListener("change", () => {
+  root.dataset.theme = select.value;
+  localStorage.setItem(key, select.value);
+});
+</script>
+</body>
+</html>
